@@ -8,7 +8,6 @@ channels:
 
 dependencies:
   - python=3.10 # 3.10 bugs out some dependencies
-  - openms
   - scipy
   - pip
   - ipykernel
@@ -30,7 +29,21 @@ dependencies:
     - PyImpetus
     - logomaker
     - nbconvert
+    - openms==3.5.0
 
 
 # https://gist.github.com/33eyes/431e3d432f73371509d176d0dfb95b6e
 # Follow this link for notebook setup 
+
+
+# Project-local tool bindings — scripts can read these to locate OpenMS tools
+tools:
+  OpenSwathWorkflow:
+    # Use the project wrapper which prefers `conda run -p ./env` if available
+    wrapper: "./bin/run_OpenSwathWorkflow"
+    # Path to the local conda environment directory
+    env_path: "./env"
+    # If true, prefer calling with `conda run -p <env_path> OpenSwathWorkflow ...`
+    prefer_conda_run: true
+    # Note: install OpenMS into the env to populate `env/bin/OpenSwathWorkflow`.
+    note: "Install OpenMS into the env (conda/mamba -c conda-forge openms) to enable this tool."
